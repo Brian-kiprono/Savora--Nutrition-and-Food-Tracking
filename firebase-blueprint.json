@@ -1,0 +1,106 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user nutrition preferences, goals, allergies, and optional body metrics.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "activityLevel": { "type": "string", "enum": ["sedentary", "lightly_active", "moderately_active", "very_active", "athlete"] },
+        "goal": { "type": "string", "maxLength": 40 },
+        "measurementSystem": { "type": "string", "enum": ["metric", "imperial"] },
+        "currency": { "type": "string", "maxLength": 8 }
+      },
+      "required": ["id", "displayName"]
+    },
+    "DiaryEntry": {
+      "title": "DiaryEntry",
+      "description": "User food diary entry scoped to owner UID.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "mealCategory": { "type": "string", "maxLength": 60 },
+        "foodName": { "type": "string", "maxLength": 160 },
+        "quantity": { "type": "number" }
+      },
+      "required": ["id", "userId", "date", "mealCategory", "foodName", "quantity"]
+    },
+    "Recipe": {
+      "title": "Recipe",
+      "description": "User-created or saved culinary recipe.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 160 },
+        "servings": { "type": "number" }
+      },
+      "required": ["id", "title", "servings"]
+    },
+    "MealPlanEntry": {
+      "title": "MealPlanEntry",
+      "description": "Scheduled meal plan record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "title": { "type": "string", "maxLength": 160 }
+      },
+      "required": ["id", "userId", "date", "title"]
+    },
+    "HydrationEntry": {
+      "title": "HydrationEntry",
+      "description": "Water intake log.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "amountMl": { "type": "number" }
+      },
+      "required": ["id", "userId", "date", "amountMl"]
+    },
+    "WeightEntry": {
+      "title": "WeightEntry",
+      "description": "Private body weight measurement.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "weightKg": { "type": "number" }
+      },
+      "required": ["id", "userId", "date", "weightKg"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Private user profile document."
+    },
+    "/users/{userId}/diaryEntries/{entryId}": {
+      "schema": "DiaryEntry",
+      "description": "Owner-scoped food diary entries."
+    },
+    "/users/{userId}/recipes/{recipeId}": {
+      "schema": "Recipe",
+      "description": "Owner-scoped personal recipes."
+    },
+    "/users/{userId}/mealPlans/{planId}": {
+      "schema": "MealPlanEntry",
+      "description": "Owner-scoped meal plans."
+    },
+    "/users/{userId}/hydration/{entryId}": {
+      "schema": "HydrationEntry",
+      "description": "Owner-scoped hydration entries."
+    },
+    "/users/{userId}/weights/{entryId}": {
+      "schema": "WeightEntry",
+      "description": "Owner-scoped private body progress entries."
+    }
+  }
+}

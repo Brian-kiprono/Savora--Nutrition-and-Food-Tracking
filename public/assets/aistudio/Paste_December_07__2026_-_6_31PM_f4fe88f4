@@ -1,0 +1,2233 @@
+# PROJECT: BUILD A WORLD-CLASS NUTRITION, FOOD TRACKING & MEAL MANAGEMENT PLATFORM
+
+## THE VISION
+
+I want you to build an exceptionally sophisticated, complete, production-quality nutrition and food tracking application inspired by the general functionality of MyFitnessPal, but with a much more thoughtful, modern, intelligent, visually sophisticated, user-friendly, and technically advanced implementation.
+
+This is not a simple calorie calculator.
+
+This is not a static dashboard.
+
+This is not a demonstration with fake buttons.
+
+This is not a collection of disconnected pages.
+
+I want a complete, real-world nutrition and food management platform that people could genuinely use every day to understand their food, track their nutritional intake, organize meals, discover recipes, plan their diets, manage grocery shopping, and monitor their progress.
+
+Think of this as building a serious commercial SaaS product with the potential to become a globally used nutrition platform.
+
+You are responsible for making the best architectural, technical, design, and product decisions.
+
+Take as much time as necessary to think through the entire product before implementing it. Do not rush, cut corners, or sacrifice quality simply to generate code quickly.
+
+I want you to build the most complete, polished, functional, lightweight, secure, maintainable, and deployment-ready version possible.
+
+The application must be designed to work immediately after cloning and installing dependencies, even if external APIs, backend services, authentication credentials, or production database credentials have not yet been supplied.
+
+Where external services are unavailable, implement complete local functionality and create clean integration interfaces so that production services can be connected later without rebuilding the application.
+
+Do not wait for backend availability before building the actual application.
+
+Do not pretend that unavailable services are connected.
+
+Do not fabricate nutritional information.
+
+Do not hardcode data that should be dynamic or configurable.
+
+Build a genuine product, not a prototype.
+
+---
+
+# 1. PRODUCT IDENTITY AND CREATIVE DIRECTION
+
+First, establish an original, premium product identity.
+
+Do not copy MyFitnessPal's branding, interface, visual identity, illustrations, layouts, or proprietary design.
+
+Use it only as a reference for understanding the category and general functionality.
+
+Create a distinct product with its own personality.
+
+The application should communicate:
+
+- Health-conscious living.
+- Simplicity.
+- Intelligence.
+- Trust.
+- Accuracy.
+- Personalization.
+- Clarity.
+- Professionalism.
+- Motivation without pressure.
+
+The design must feel like a premium modern consumer application rather than an outdated calorie-counting website.
+
+## Visual direction
+
+Use a clean, sophisticated, modern design.
+
+I want:
+
+- Beautiful typography.
+- Excellent spacing.
+- Carefully balanced layouts.
+- Sophisticated cards.
+- Premium data visualizations.
+- Elegant nutritional progress indicators.
+- Beautiful food imagery.
+- Subtle animations.
+- Thoughtful icons.
+- Consistent visual hierarchy.
+- Carefully designed empty states.
+- Excellent loading states.
+- Beautiful responsive layouts.
+
+Avoid:
+
+- Cluttered dashboards.
+- Excessive gradients.
+- Unnecessary animations.
+- Excessive shadows.
+- Too many colors.
+- Tiny unreadable text.
+- Overly complicated navigation.
+- Unnecessary decorative elements.
+- Excessive cards within cards.
+- Large empty spaces that waste screen area.
+
+Use a restrained, coherent color system.
+
+Choose a suitable light theme and a beautifully designed dark theme.
+
+Both themes must be properly implemented, not simply inverted versions of each other.
+
+Support system theme detection and manual theme switching.
+
+Create a complete design system containing:
+
+- Color tokens.
+- Typography tokens.
+- Spacing tokens.
+- Border radius.
+- Shadows.
+- Elevation.
+- Component states.
+- Animation timings.
+- Responsive breakpoints.
+- Icon sizing.
+- Chart styling.
+
+Use CSS variables and reusable components.
+
+The entire product must maintain consistent visual quality.
+
+---
+
+# 2. PRODUCT ARCHITECTURE
+
+Build a complete application with the following main areas.
+
+1. Dashboard.
+2. Food Diary.
+3. Food Database.
+4. Food Details.
+5. Nutrition Analysis.
+6. Meal Planner.
+7. Recipe Collection.
+8. Recipe Details.
+9. Grocery Lists.
+10. Hydration Tracking.
+11. Progress and Analytics.
+12. Goals and Preferences.
+13. User Profile.
+14. Settings.
+15. Authentication.
+16. Notifications.
+17. Administration and Data Management, where appropriate.
+
+Do not place everything on one page.
+
+Use a well-organized navigation structure.
+
+Desktop should have a professional sidebar or similarly effective navigation system.
+
+Mobile should use a properly designed mobile navigation system.
+
+Make all important features accessible without excessive navigation.
+
+---
+
+# 3. AUTHENTICATION AND USER ACCOUNTS
+
+Build a complete authentication experience.
+
+Authentication should be ready for real backend integration.
+
+Include:
+
+- Registration.
+- Login.
+- Logout.
+- Email verification.
+- Forgot password.
+- Password reset.
+- Session management.
+- Protected routes.
+- User profile.
+- Account settings.
+- Account deletion.
+- Data export.
+- Privacy preferences.
+
+Where supported, provide:
+
+- Google authentication.
+- Email and password authentication.
+
+Use a clean authentication architecture.
+
+Recommended provider: Firebase Authentication.
+
+However, do not tightly couple the entire application to Firebase.
+
+Create an authentication service abstraction so the provider can be replaced if necessary.
+
+For local development, implement a clearly identified development mode.
+
+Development mode must allow the application to be explored without pretending that a production account has been created.
+
+Do not use insecure fake authentication in production.
+
+Never store plaintext passwords.
+
+Never expose private credentials.
+
+Never place secret API keys inside frontend source code.
+
+Implement appropriate session handling.
+
+Make the application capable of operating locally before authentication is configured.
+
+When a real backend becomes available, users should be able to move to real account-based functionality without rewriting the entire application.
+
+---
+
+# 4. PERSONALIZED ONBOARDING
+
+Create a beautifully designed onboarding process.
+
+The onboarding should collect information that is genuinely needed to personalize the experience.
+
+Possible information:
+
+- Name or preferred display name.
+- Age, if relevant.
+- Height.
+- Weight, if the user chooses to provide it.
+- Activity level.
+- Dietary preferences.
+- Food allergies.
+- Food intolerances.
+- Dietary restrictions.
+- Preferred measurement units.
+- Preferred foods and cuisines.
+- Daily hydration preferences.
+- General nutrition goals.
+
+Goal categories may include:
+
+- General healthy eating.
+- Weight management.
+- Weight gain.
+- Muscle development.
+- Maintaining current weight.
+- Improving dietary consistency.
+- Understanding nutritional intake.
+
+Do not force users to provide sensitive or unnecessary information.
+
+Explain why information is requested.
+
+Allow users to skip optional questions.
+
+Allow users to edit their information later.
+
+Ask for consent before storing sensitive personal information.
+
+Do not infer medical conditions.
+
+Do not make medical diagnoses.
+
+Do not create dangerous dietary targets.
+
+If users provide health-related goals, make it clear that the application provides general nutritional information, not medical treatment.
+
+## Personalization
+
+Use the collected information to configure:
+
+- Dashboard recommendations.
+- Nutritional targets.
+- Meal planning preferences.
+- Recipe discovery.
+- Food filtering.
+- Units.
+- Daily tracking.
+
+Every personalized value must be stored in the user's profile or preferences rather than scattered throughout the code.
+
+---
+
+# 5. THE MAIN DASHBOARD
+
+Create a genuinely useful daily dashboard.
+
+The dashboard should provide a quick understanding of the user's day.
+
+Include:
+
+## Daily nutrition overview
+
+Display:
+
+- Calories consumed.
+- Daily calorie target, when configured.
+- Remaining calories.
+- Protein consumed.
+- Carbohydrates consumed.
+- Fat consumed.
+- Fiber.
+- Other available nutritional information.
+
+Use beautiful progress visualizations.
+
+A user should understand their nutritional situation within seconds.
+
+## Meal overview
+
+Display:
+
+- Breakfast.
+- Lunch.
+- Dinner.
+- Snacks.
+
+Each meal should show its recorded foods and nutritional totals.
+
+Provide quick actions:
+
+- Add food.
+- Add recipe.
+- Copy previous meal.
+- Create custom meal.
+- View meal details.
+
+## Hydration overview
+
+Display:
+
+- Water consumed.
+- Daily hydration goal.
+- Remaining target.
+- Quick-add water buttons.
+
+## Daily insights
+
+Show useful, factual observations derived from recorded data.
+
+Examples:
+
+- Protein intake compared with the configured target.
+- Fiber intake.
+- Hydration progress.
+- Nutritional consistency.
+- Meal logging consistency.
+
+Do not generate insights using invented data.
+
+If there is insufficient information, explain that more tracking is needed.
+
+## Quick actions
+
+Provide convenient access to:
+
+- Search food.
+- Scan barcode, if supported.
+- Add a meal.
+- Log water.
+- View recipes.
+- Open meal planner.
+- Record weight, if enabled.
+
+The dashboard must be configurable and responsive.
+
+---
+
+# 6. FOOD DIARY — ONE OF THE CORE FEATURES
+
+Build a complete food diary.
+
+Users must be able to record everything they eat.
+
+Organize entries by date and meal.
+
+Include:
+
+- Breakfast.
+- Lunch.
+- Dinner.
+- Snacks.
+- Custom meal categories.
+
+Every food entry must support:
+
+- Food name.
+- Food source.
+- Serving size.
+- Serving unit.
+- Quantity.
+- Calories.
+- Protein.
+- Carbohydrates.
+- Fat.
+- Fiber.
+- Sugar.
+- Sodium.
+- Other available nutrients.
+- Date.
+- Time.
+- Meal category.
+
+Do not assume all food records have every nutrient.
+
+Represent missing nutritional information accurately.
+
+Never treat missing values as verified zero values.
+
+## Diary functionality
+
+Users must be able to:
+
+- Add foods.
+- Remove foods.
+- Edit entries.
+- Change serving quantities.
+- Change serving units.
+- Move foods between meals.
+- Duplicate entries.
+- Copy previous meals.
+- Copy previous days.
+- Create custom foods.
+- Create saved meals.
+- Save favorite foods.
+- Search previous entries.
+- View daily totals.
+- View meal totals.
+- Navigate between dates.
+- View weekly history.
+
+Changes must update nutritional calculations immediately and accurately.
+
+Use a reliable calculation system.
+
+For example, when a user changes a serving quantity, all available nutritional values must scale proportionally.
+
+Use appropriate decimal precision and rounding.
+
+Store sufficient precision internally and round only for presentation.
+
+Implement clear confirmation for destructive actions.
+
+Prevent accidental duplicate entries.
+
+---
+
+# 7. FOOD DATABASE AND FOOD SEARCH
+
+Build a comprehensive food discovery and search experience.
+
+This is essential.
+
+Users should be able to find common foods, branded products, ingredients, packaged foods, and local dishes.
+
+The database architecture should support:
+
+- Generic foods.
+- Branded foods.
+- Packaged foods.
+- Restaurant foods.
+- Local dishes.
+- Ingredients.
+- User-created foods.
+- Imported food records.
+
+## Food search
+
+Implement:
+
+- Search by food name.
+- Search by brand.
+- Search by category.
+- Search by ingredient.
+- Search by barcode where available.
+- Search by cuisine.
+- Recent searches.
+- Popular foods.
+- Favorite foods.
+- Search suggestions.
+- Search filters.
+- Sorting.
+
+Use debouncing for search input.
+
+Avoid unnecessary API requests.
+
+Cache appropriate results.
+
+Display the source of nutritional information.
+
+Clearly distinguish verified external records from user-created records.
+
+## External food database integration
+
+Design the integration around suitable nutrition data providers.
+
+Evaluate:
+
+1. Open Food Facts.
+2. USDA FoodData Central.
+3. Other suitable licensed nutrition data providers if genuinely necessary.
+
+Support both generic food lookup and branded packaged products.
+
+For the best global experience, design the data model to accommodate foods from different countries.
+
+Include support for Kenyan and East African foods, alongside international foods.
+
+Examples of foods that should be representable include:
+
+- Ugali.
+- Sukuma wiki.
+- Githeri.
+- Mukimo.
+- Nyama choma.
+- Chapati.
+- Matoke.
+- Irio.
+- Rice and beans.
+- Pilau.
+- Mandazi.
+- Fresh tropical fruits.
+- Traditional stews.
+- Common international dishes.
+
+These are examples of food categories to support, not nutritional values to hardcode.
+
+Do not invent nutritional values for these dishes.
+
+Use reliable database records, verified ingredient calculations, or clearly labeled user-submitted estimates.
+
+For prepared dishes, support ingredient-based recipes and calculated nutritional values per serving.
+
+## API credentials
+
+Determine which APIs are genuinely needed.
+
+If an API requires a key:
+
+- Explain why it is needed.
+- Identify whether it is free or paid.
+- Identify its limitations.
+- Explain how to obtain it.
+- Ask me for the credential when necessary.
+
+Do not fabricate API credentials.
+
+Do not expose secret credentials in frontend code.
+
+Use server-side API routes or secure server functions for providers that require protected keys.
+
+If a provider supports safe public access without credentials, use it appropriately while respecting its rate limits and terms.
+
+Create provider adapters so one provider can be replaced without rewriting the food search system.
+
+If no external provider is configured, implement a functional local food database with clearly identified sample records and user-created foods.
+
+Never pretend the local sample database is a comprehensive verified global database.
+
+---
+
+# 8. FOOD DETAILS AND NUTRITIONAL BREAKDOWN
+
+Every food should have a dedicated detail view.
+
+Display:
+
+- Food name.
+- Brand, if applicable.
+- Food category.
+- Food image, where available.
+- Serving information.
+- Calories.
+- Macronutrients.
+- Micronutrients where available.
+- Ingredients where available.
+- Allergens where known.
+- Data source.
+- Last updated date where available.
+
+Use clear nutritional charts.
+
+Support multiple serving sizes.
+
+Allow users to change the quantity and instantly see the calculated nutritional values.
+
+Provide an Add to Diary action.
+
+Provide a Save as Favorite action.
+
+Provide an option to create a custom food if the desired item is unavailable.
+
+Do not imply that an incomplete nutrition record contains complete nutritional information.
+
+---
+
+# 9. NUTRITION CALCULATION ENGINE
+
+Create a centralized and testable nutrition calculation engine.
+
+Do not scatter nutritional formulas throughout UI components.
+
+Implement calculations for:
+
+- Total daily calories.
+- Meal calories.
+- Macronutrient totals.
+- Macronutrient distribution.
+- Serving adjustments.
+- Recipe totals.
+- Recipe per-serving values.
+- Daily nutritional targets.
+- Weekly averages.
+- Monthly averages.
+- Hydration totals.
+- Nutritional consistency.
+
+Where appropriate, support unit conversions:
+
+- Grams.
+- Milligrams.
+- Kilograms.
+- Milliliters.
+- Liters.
+- Ounces.
+- Pounds.
+- Standard serving sizes.
+
+Do not perform invalid conversions between mass and volume without an appropriate food-specific density or conversion factor.
+
+Use tested utility functions.
+
+Handle missing values.
+
+Handle rounding correctly.
+
+Avoid floating-point accumulation errors where appropriate.
+
+Use a consistent unit system internally.
+
+Test the calculations with known reference cases.
+
+Do not silently assume calories equal a fixed calculation when source data provides a different verified energy value.
+
+---
+
+# 10. MACRONUTRIENTS AND MICRONUTRIENTS
+
+Create a dedicated nutrition analysis experience.
+
+Macronutrients:
+
+- Protein.
+- Carbohydrates.
+- Fat.
+- Fiber.
+
+Additional nutritional data where available:
+
+- Saturated fat.
+- Trans fat.
+- Sugar.
+- Added sugar.
+- Sodium.
+- Potassium.
+- Calcium.
+- Iron.
+- Vitamin A.
+- Vitamin C.
+- Vitamin D.
+- Vitamin B12.
+- Other available micronutrients.
+
+Display the nutritional information in an understandable manner.
+
+Include:
+
+- Daily totals.
+- Configured targets.
+- Progress.
+- Historical comparisons.
+- Nutritional distribution.
+- Food contribution analysis.
+
+Avoid overwhelming users with every possible nutrient simultaneously.
+
+Prioritize the most useful information.
+
+Provide an expanded detailed view for users who want more information.
+
+Nutritional targets must be customizable and based on appropriate, clearly explained methodologies.
+
+Never present estimated values as medically authoritative.
+
+---
+
+# 11. MEAL PLANNING
+
+Build a fully functional meal planning system.
+
+Users should be able to plan their meals in advance.
+
+Include:
+
+- Daily planning.
+- Weekly planning.
+- Monthly calendar overview.
+- Breakfast planning.
+- Lunch planning.
+- Dinner planning.
+- Snack planning.
+
+Users must be able to:
+
+- Add foods to planned meals.
+- Add recipes.
+- Create custom meals.
+- Move meals between dates.
+- Duplicate meals.
+- Save meal templates.
+- Edit planned meals.
+- Remove planned meals.
+- Convert planned meals into diary entries.
+- View estimated nutritional totals.
+
+Provide a beautiful weekly meal planner.
+
+Show daily nutritional summaries.
+
+Provide meal suggestions based on user preferences.
+
+Support dietary restrictions and allergies.
+
+Do not recommend recipes containing known allergens for a user who has recorded an allergy.
+
+Make meal planning genuinely useful without making it unnecessarily complicated.
+
+---
+
+# 12. RECIPE DISCOVERY AND MANAGEMENT
+
+Create a complete recipe platform within the application.
+
+Include:
+
+- Recipe discovery.
+- Recipe search.
+- Recipe categories.
+- Cuisine filters.
+- Dietary filters.
+- Cooking time.
+- Difficulty.
+- Ingredients.
+- Instructions.
+- Serving sizes.
+- Nutritional information.
+- Recipe images.
+- Favorite recipes.
+- Saved collections.
+
+Recipe categories could include:
+
+- Breakfast.
+- Lunch.
+- Dinner.
+- Snacks.
+- Desserts.
+- High-protein meals.
+- Vegetarian.
+- Vegan.
+- Low-cost meals.
+- Quick meals.
+- Traditional dishes.
+- International cuisines.
+
+Every recipe should contain:
+
+- Recipe title.
+- Description.
+- Image.
+- Ingredients.
+- Ingredient quantities.
+- Preparation time.
+- Cooking time.
+- Instructions.
+- Number of servings.
+- Nutritional information.
+- Allergens where known.
+- Cuisine.
+- Tags.
+
+## Recipe calculator
+
+Implement a real recipe nutrition calculator.
+
+Calculate the total nutritional content from its ingredients.
+
+Then calculate the nutritional value per serving.
+
+When the number of servings changes, recalculate the per-serving values.
+
+Where ingredient nutrition is unavailable, clearly identify the missing information.
+
+Never invent exact nutritional values.
+
+## User recipes
+
+Allow users to:
+
+- Create recipes.
+- Edit recipes.
+- Delete recipes.
+- Save recipes.
+- Duplicate recipes.
+- Create private collections.
+- Add personal notes.
+- Add recipes to meal plans.
+- Add recipes to the food diary.
+
+---
+
+# 13. GROCERY AND SHOPPING LISTS
+
+Build a useful grocery management system.
+
+Allow users to generate grocery lists from meal plans and recipes.
+
+Include:
+
+- Grocery item name.
+- Quantity.
+- Unit.
+- Category.
+- Estimated price, if supplied.
+- Purchase status.
+- Notes.
+
+Organize grocery items into categories:
+
+- Fruits.
+- Vegetables.
+- Meat.
+- Fish.
+- Dairy.
+- Grains.
+- Pantry.
+- Beverages.
+- Other.
+
+Users must be able to:
+
+- Add items.
+- Edit items.
+- Delete items.
+- Mark items as purchased.
+- Unmark purchased items.
+- Group similar ingredients.
+- Clear purchased items.
+- Generate lists from recipes.
+- Generate lists from weekly meal plans.
+- Share or export lists where supported.
+
+Avoid duplicate ingredients when combining recipes.
+
+Support metric and imperial units.
+
+Allow local currency configuration.
+
+Do not invent product prices.
+
+---
+
+# 14. HYDRATION TRACKING
+
+Build a dedicated hydration tracking feature.
+
+Include:
+
+- Daily water target.
+- Water intake.
+- Quick-add buttons.
+- Custom quantities.
+- Different container sizes.
+- Daily history.
+- Weekly hydration chart.
+- Progress indicators.
+- Optional reminders.
+
+Allow users to customize their goals.
+
+Do not present one fixed hydration target as medically appropriate for everyone.
+
+Allow reminders to be disabled.
+
+If notifications require permission, request it only after the user enables the feature.
+
+---
+
+# 15. WEIGHT AND BODY PROGRESS TRACKING
+
+Make progress tracking optional.
+
+Allow users to record:
+
+- Weight.
+- Measurement date.
+- Optional body measurements.
+- Personal notes.
+
+Display:
+
+- Weight history.
+- Weekly changes.
+- Monthly trends.
+- Historical charts.
+- Progress summaries.
+
+Use clear trend visualizations.
+
+Do not shame users.
+
+Do not create aggressive weight-loss messaging.
+
+Do not automatically classify someone as unhealthy based on a single measurement.
+
+Allow users to delete their records.
+
+Allow users to export their information.
+
+Never make progress data publicly accessible.
+
+---
+
+# 16. ANALYTICS AND INSIGHTS
+
+Create a sophisticated analytics section.
+
+Include:
+
+- Daily nutrition overview.
+- Weekly nutrition trends.
+- Monthly nutrition trends.
+- Calorie history.
+- Macronutrient history.
+- Hydration history.
+- Food logging consistency.
+- Meal patterns.
+- Recipe usage.
+- Progress history.
+
+Use professional charts.
+
+Choose chart types that communicate information clearly.
+
+Avoid decorative charts without meaningful data.
+
+Include:
+
+- Date filters.
+- Period comparisons.
+- Tooltips.
+- Clear labels.
+- Accessible chart alternatives.
+- Empty states.
+- Export options where practical.
+
+Insights must be calculated from actual user records.
+
+Examples:
+
+- Average protein intake over the last seven recorded days.
+- Most frequently logged foods.
+- Most frequently recorded meals.
+- Hydration consistency.
+- Changes in average nutritional intake.
+
+Clearly distinguish observed historical information from suggestions.
+
+Never make up analytics.
+
+---
+
+# 17. INTELLIGENT PERSONALIZATION
+
+Design the application so that it can eventually support an intelligent nutrition assistant.
+
+However, do not introduce unnecessary AI dependencies or expensive services.
+
+Create a modular intelligence layer.
+
+Potential future functionality:
+
+- Meal suggestions.
+- Recipe recommendations.
+- Food substitutions.
+- Grocery suggestions.
+- Meal planning assistance.
+- Nutritional summaries.
+- Food logging assistance.
+- Personalized recipe discovery.
+
+AI features must be optional.
+
+The platform must work perfectly without AI.
+
+If AI requires an external API, ask me before requesting credentials or implementing a paid integration.
+
+Never expose AI API keys in frontend code.
+
+Do not make unsupported medical recommendations.
+
+Do not claim that an AI-generated nutritional estimate is verified.
+
+Always identify estimates.
+
+---
+
+# 18. NOTIFICATIONS AND REMINDERS
+
+Build a configurable notification system.
+
+Potential reminders:
+
+- Meal logging.
+- Meal planning.
+- Hydration.
+- Grocery preparation.
+- Optional progress tracking.
+
+Support in-app notifications first.
+
+Prepare an architecture for browser notifications and Firebase Cloud Messaging if required.
+
+Do not request notification permissions automatically.
+
+Do not send unnecessary notifications.
+
+Provide complete notification settings.
+
+---
+
+# 19. USER PROFILE AND SETTINGS
+
+Create a complete account management experience.
+
+Include:
+
+- Profile information.
+- Dietary preferences.
+- Allergies.
+- Measurement units.
+- Nutrition goals.
+- Hydration settings.
+- Theme.
+- Notification settings.
+- Privacy settings.
+- Account management.
+- Data export.
+- Account deletion.
+
+Make settings functional.
+
+Persist settings correctly.
+
+Ensure that changes update the rest of the application.
+
+---
+
+# 20. DATABASE AND BACKEND ARCHITECTURE
+
+This is an especially important requirement.
+
+I want the application architected for a real production backend, even if backend credentials are not immediately available.
+
+Do not design it as a frontend that will need to be rebuilt when a database becomes available.
+
+Recommended architecture:
+
+Frontend:
+- React.
+- TypeScript.
+- Next.js or another carefully justified framework compatible with the deployment requirements.
+
+Choose the architecture that offers the best combination of performance, maintainability, reliability, and deployment compatibility.
+
+Backend:
+- Firebase Authentication.
+- Cloud Firestore.
+- Firebase Storage where necessary.
+- Firebase Cloud Functions or suitable server-side functions when needed.
+
+You may recommend a different architecture if it is demonstrably more appropriate.
+
+However, avoid unnecessary infrastructure.
+
+The application should be as inexpensive to operate as reasonably possible.
+
+## Data architecture
+
+Design proper data models for:
+
+- Users.
+- Profiles.
+- Preferences.
+- Food records.
+- Food diary entries.
+- Meals.
+- Recipes.
+- Recipe ingredients.
+- Meal plans.
+- Grocery lists.
+- Hydration entries.
+- Weight records.
+- Nutrition targets.
+- Favorites.
+- Notifications.
+
+Use appropriate IDs and relationships.
+
+Do not use array indices as database identifiers.
+
+Do not hardcode user IDs.
+
+Do not hardcode food IDs.
+
+Do not hardcode nutritional targets.
+
+Do not hardcode dates.
+
+Do not hardcode user-specific information.
+
+Use proper timestamps.
+
+Design for pagination.
+
+Avoid downloading entire user histories unnecessarily.
+
+Use indexes where needed.
+
+Avoid inefficient database queries.
+
+Create data migration and schema versioning strategies where appropriate.
+
+## Local-first architecture
+
+The application must be usable immediately.
+
+Implement a proper local persistence layer.
+
+Use IndexedDB where appropriate for structured local data.
+
+Use a clean repository abstraction.
+
+For example:
+
+UI → Application Services → Repository Interfaces → Local or Remote Implementations.
+
+This is important.
+
+The UI should not directly depend on Firebase or IndexedDB.
+
+Implement:
+
+- Local data storage.
+- Local food records.
+- Local diary.
+- Local recipes.
+- Local meal plans.
+- Local grocery lists.
+- Local preferences.
+- Local hydration records.
+- Local progress history.
+
+Implement appropriate backup and export functionality.
+
+Prepare a reliable synchronization architecture for future authenticated users.
+
+Consider offline operations, synchronization conflicts, retries, and temporary network failures.
+
+Never silently overwrite newer data.
+
+Make the data source and synchronization status clear.
+
+If backend credentials are missing, local mode must still function.
+
+Do not simulate remote synchronization.
+
+---
+
+# 21. API AND EXTERNAL INTEGRATIONS
+
+Before integrating an external service, assess whether it is actually necessary.
+
+Potential integrations:
+
+- Open Food Facts.
+- USDA FoodData Central.
+- Barcode scanning libraries.
+- Firebase.
+- Optional notification services.
+- Optional AI providers.
+
+Do not add APIs simply because they are available.
+
+For every proposed integration, explain:
+
+1. What functionality it provides.
+2. Why it is needed.
+3. Whether it is free or paid.
+4. Whether an API key is required.
+5. Whether there are usage limits.
+6. Whether it has licensing or attribution requirements.
+7. Whether a local alternative is available.
+
+If an API key is required, ask me for it.
+
+Do not invent keys.
+
+Do not use fake keys.
+
+Do not place secret keys in frontend environment variables.
+
+Do not make the entire application dependent on one external API.
+
+Implement adapters and graceful fallbacks.
+
+If external APIs are unavailable, the application must continue to work using its local data and functionality.
+
+---
+
+# 22. SECURITY AND PRIVACY — HIGHEST PRIORITY
+
+Security is non-negotiable.
+
+Treat user nutrition records, profile information, allergies, weight records, and personal preferences as private information.
+
+Implement privacy and security from the beginning.
+
+## Authentication security
+
+- Secure authentication.
+- Proper session handling.
+- Secure password reset.
+- Email verification where applicable.
+- Protected routes.
+- Server-side authorization.
+- Secure account deletion.
+- No plaintext passwords.
+- No exposed credentials.
+
+## Database security
+
+If Firebase is used:
+
+- Implement strict Firestore security rules.
+- Restrict private records to their owners.
+- Deny unauthorized access by default.
+- Validate ownership.
+- Validate allowed operations.
+- Validate data types and field sizes.
+- Prevent users from accessing other users' records.
+- Protect sensitive profile information.
+- Restrict storage access.
+- Test security rules.
+
+Never assume that hiding a button or page provides security.
+
+Security must be enforced at the database and backend level.
+
+## Application security
+
+Implement:
+
+- Input validation.
+- Output encoding.
+- Safe URL handling.
+- Protection against XSS.
+- Protection against injection.
+- Rate limiting where appropriate.
+- Secure error handling.
+- Dependency vulnerability scanning.
+- Safe file uploads.
+- Appropriate file type and size restrictions.
+- No unnecessary third-party scripts.
+- No exposed internal error details.
+
+## Environment variables
+
+All sensitive credentials must remain server-side.
+
+Use:
+
+.env.local
+
+Provide:
+
+.env.example
+
+The example file must contain placeholder variable names only.
+
+Never commit actual credentials.
+
+Never expose private keys through NEXT_PUBLIC or VITE environment variables.
+
+Do not print secrets in logs.
+
+## HTTP security
+
+Configure appropriate headers:
+
+- Content-Security-Policy.
+- Strict-Transport-Security.
+- X-Content-Type-Options.
+- Referrer-Policy.
+- Permissions-Policy.
+
+Configure them according to the actual deployment environment.
+
+Do not introduce security settings that unnecessarily break legitimate functionality.
+
+## Privacy
+
+Collect the minimum necessary information.
+
+Provide transparent privacy settings.
+
+Allow users to export their data.
+
+Allow users to delete their accounts and associated records.
+
+Do not sell user data.
+
+Do not collect unnecessary tracking information.
+
+Prepare appropriate privacy policy and terms documentation.
+
+Do not claim legal compliance without verification.
+
+---
+
+# 23. PERFORMANCE AND LIGHTWEIGHT ENGINEERING
+
+The application must be exceptionally lightweight and fast.
+
+I do not want a beautiful application that becomes slow when users interact with it.
+
+Performance is a fundamental engineering requirement.
+
+Prioritize speed, reliability, and responsiveness.
+
+## Frontend optimization
+
+Implement:
+
+- Efficient component architecture.
+- Code splitting.
+- Lazy loading.
+- Dynamic imports where appropriate.
+- Optimized images.
+- Responsive image delivery.
+- Proper caching.
+- Efficient state management.
+- Debounced search.
+- Pagination.
+- Virtualization for genuinely large lists.
+- Minimal dependencies.
+- Efficient data fetching.
+- Avoidance of unnecessary re-renders.
+
+Do not use large libraries for features that can be implemented cleanly with lightweight code.
+
+## Asset optimization
+
+Use appropriately sized WebP or AVIF images where supported.
+
+Do not load enormous food photographs when smaller images are sufficient.
+
+Lazy-load images outside the viewport.
+
+Use appropriate fallbacks.
+
+Avoid unnecessary video backgrounds.
+
+## Database optimization
+
+- Query only necessary data.
+- Paginate large datasets.
+- Avoid redundant reads.
+- Cache appropriate records.
+- Batch operations where appropriate.
+- Avoid unnecessary synchronization.
+- Design efficient indexes.
+- Monitor database usage.
+
+## Rendering optimization
+
+- Avoid rendering entire dashboards when one value changes.
+- Memoize expensive calculations where appropriate.
+- Keep chart datasets reasonably sized.
+- Avoid excessive animations.
+- Clean up subscriptions and event listeners.
+- Prevent memory leaks.
+
+## Performance targets
+
+Aim for:
+
+- Excellent Core Web Vitals.
+- Fast initial rendering.
+- Responsive search.
+- Smooth interactions.
+- Efficient mobile performance.
+- Low JavaScript overhead.
+- Minimal unnecessary network requests.
+
+Measure actual performance.
+
+Do not claim arbitrary performance scores without testing.
+
+The application should remain pleasant to use on ordinary laptops and mid-range Android devices.
+
+---
+
+# 24. RESPONSIVE DESIGN
+
+Build mobile-first.
+
+Support:
+
+- Smartphones.
+- Tablets.
+- Laptops.
+- Desktop computers.
+- Large monitors.
+
+Do not simply shrink the desktop layout.
+
+Adapt navigation and components appropriately.
+
+On mobile:
+
+- Use an appropriate navigation system.
+- Ensure touch targets are comfortable.
+- Keep charts readable.
+- Prevent horizontal overflow.
+- Use responsive tables or mobile-friendly alternatives.
+- Ensure dialogs fit the screen.
+- Keep food logging quick.
+- Make search easy to access.
+
+Test multiple viewport sizes.
+
+Pay particular attention to Android devices.
+
+Every important feature must work on mobile.
+
+---
+
+# 25. ACCESSIBILITY
+
+Implement accessibility throughout the application.
+
+Include:
+
+- Semantic HTML.
+- Keyboard navigation.
+- Visible focus states.
+- Accessible form labels.
+- Appropriate contrast.
+- Screen-reader support.
+- Accessible dialogs.
+- Accessible notifications.
+- Keyboard-accessible charts or data summaries.
+- Reduced-motion support.
+- Proper error announcements.
+
+Do not rely on color alone to communicate nutritional status.
+
+Do not make important functionality available only through hover interactions.
+
+---
+
+# 26. DATA VISUALIZATION
+
+Create a consistent charting system.
+
+Use charts only when they improve understanding.
+
+Possible charts:
+
+- Daily calorie intake.
+- Macronutrient distribution.
+- Weekly nutrition trends.
+- Monthly nutrition trends.
+- Hydration trends.
+- Weight history.
+- Meal logging consistency.
+- Food frequency.
+
+Ensure:
+
+- Accurate calculations.
+- Clear labels.
+- Responsive layouts.
+- Tooltips.
+- Accessible alternatives.
+- Meaningful empty states.
+- Correct date handling.
+- Appropriate aggregation.
+
+Do not fabricate chart values to make the interface look populated.
+
+When users have no data, show beautifully designed empty states explaining how to begin.
+
+---
+
+# 27. INTERNATIONALIZATION AND LOCALIZATION
+
+Design for global users.
+
+Support:
+
+- Multiple measurement systems.
+- Configurable date formats.
+- Configurable time formats.
+- Multiple currencies for grocery estimates.
+- Localization-ready text.
+- Different food cultures.
+- Different meal structures.
+- Different dietary preferences.
+
+Include support for both international and East African food records.
+
+Do not assume every user eats the same foods.
+
+Do not assume every user uses the same measurement units.
+
+Do not assume all users have access to expensive ingredients.
+
+Design food discovery and meal planning to be adaptable to different budgets and locations.
+
+---
+
+# 28. REALISTIC CONTENT AND DATA
+
+This is extremely important.
+
+I want the application to feel like a real product.
+
+Do not fill it with meaningless placeholder content.
+
+Do not invent nutritional values.
+
+Do not invent food brands.
+
+Do not invent product prices.
+
+Do not invent user statistics.
+
+Do not invent health insights.
+
+Do not display fake successful API responses.
+
+Use real external food information where available.
+
+Use properly labeled local sample records for development.
+
+Support user-created records.
+
+Clearly identify estimated values.
+
+Clearly identify missing nutritional information.
+
+Do not confuse sample data with verified food database information.
+
+Make the application useful even when a new user has not recorded anything.
+
+Use excellent onboarding, helpful empty states, and genuine functionality instead of fabricated dashboard statistics.
+
+---
+
+# 29. APPLICATION STRUCTURE AND CODE QUALITY
+
+Write exceptionally clean, readable, maintainable, and professional code.
+
+Use TypeScript.
+
+Use strict type checking.
+
+Use appropriate separation of concerns.
+
+Avoid enormous components.
+
+Avoid duplicate logic.
+
+Avoid unnecessary abstraction.
+
+Avoid deeply nested conditional logic.
+
+Avoid excessive files.
+
+Avoid one-file applications.
+
+Use reusable components where they genuinely improve maintainability.
+
+Use clear names.
+
+Keep business logic separate from UI.
+
+Keep database access separate from business logic.
+
+Keep calculations in dedicated tested modules.
+
+Keep API integrations in dedicated services.
+
+Keep configuration centralized.
+
+Keep environment variables documented.
+
+Do not hardcode values that should be configurable.
+
+Examples of values that must not be scattered throughout the application:
+
+- Nutrition targets.
+- User profile values.
+- Food information.
+- API URLs.
+- API credentials.
+- Meal categories.
+- Units.
+- Currency.
+- Date settings.
+- Theme preferences.
+- Feature availability.
+- Database configuration.
+- Application branding.
+
+Use configuration and data-driven components.
+
+Use constants only for genuine application-wide defaults.
+
+All user-specific information must come from stored user data.
+
+All external service information must come from the relevant integration.
+
+All nutritional calculations must come from the calculation engine.
+
+Do not hardcode dynamic information inside presentation components.
+
+Use proper error boundaries and loading states.
+
+---
+
+# 30. RECOMMENDED PROJECT STRUCTURE
+
+Choose the best framework and architecture after considering Vercel and Netlify deployment.
+
+Prefer a framework that supports clean server-side functionality where needed, without making local development unnecessarily complicated.
+
+A possible structure:
+
+src/
+  app/
+    layout/
+    routes/
+    providers/
+
+  components/
+    ui/
+    layout/
+    forms/
+    charts/
+    feedback/
+
+  features/
+    dashboard/
+    diary/
+    foods/
+    nutrition/
+    meal-planner/
+    recipes/
+    groceries/
+    hydration/
+    progress/
+    profile/
+    settings/
+    authentication/
+
+  services/
+    auth/
+    database/
+    food-providers/
+    notifications/
+    storage/
+    synchronization/
+
+  repositories/
+    interfaces/
+    local/
+    remote/
+
+  calculations/
+    nutrition/
+    units/
+    recipes/
+    goals/
+
+  data/
+    sample/
+    defaults/
+
+  hooks/
+  stores/
+  types/
+  schemas/
+  utils/
+  config/
+  styles/
+
+tests/
+
+public/
+  images/
+  icons/
+  fonts/
+
+Include appropriate root configuration files.
+
+Do not follow this structure blindly if another structure is more appropriate.
+
+Keep the codebase reasonably small, understandable, and professional.
+
+---
+
+# 31. TESTING AND ERROR PREVENTION
+
+Do not simply generate code and assume it works.
+
+Test the application.
+
+Use appropriate testing tools.
+
+Recommended:
+
+- TypeScript.
+- ESLint.
+- Prettier.
+- Vitest.
+- React Testing Library.
+- Playwright.
+
+Test:
+
+Authentication flows.
+
+Protected routes.
+
+Food search.
+
+Food creation.
+
+Food editing.
+
+Food deletion.
+
+Diary calculations.
+
+Serving size changes.
+
+Nutritional calculations.
+
+Meal planning.
+
+Recipe calculations.
+
+Grocery list generation.
+
+Hydration tracking.
+
+Progress tracking.
+
+Data persistence.
+
+Local storage behavior.
+
+Offline behavior.
+
+Backend integration where configured.
+
+Authorization.
+
+Security rules.
+
+Responsive layouts.
+
+Error handling.
+
+Production builds.
+
+Test edge cases:
+
+- Empty values.
+- Missing nutrition data.
+- Invalid serving quantities.
+- Decimal quantities.
+- Invalid dates.
+- Duplicate entries.
+- Very long food names.
+- Network failures.
+- API rate limits.
+- Expired sessions.
+- Missing environment variables.
+- Invalid external URLs.
+
+Fix all discovered errors.
+
+Do not disable type checking to hide errors.
+
+Do not remove tests to make a build pass.
+
+Do not use unsafe shortcuts.
+
+Never claim tests passed unless they were actually run.
+
+---
+
+# 32. LOCAL DEVELOPMENT AND VS CODE EXPERIENCE
+
+This requirement is extremely important.
+
+I must be able to download or clone the project, open it in Visual Studio Code, install the dependencies, configure any optional services, and run it locally without unnecessary complications.
+
+Provide:
+
+- Complete source code.
+- package.json.
+- Lockfile.
+- TypeScript configuration.
+- Lint configuration.
+- Environment example.
+- Git ignore.
+- README.
+- Setup instructions.
+- Testing instructions.
+- Build instructions.
+
+Provide straightforward commands.
+
+For example:
+
+npm install
+
+npm run dev
+
+npm run build
+
+npm run lint
+
+npm run test
+
+Use the actual commands supported by the project.
+
+Ensure that the project does not require an external backend simply to start in local development mode.
+
+If credentials are missing, explain which functionality is unavailable and continue using the appropriate local implementation.
+
+The local development experience must be predictable.
+
+Avoid unnecessary setup steps.
+
+Do not require Docker or complicated infrastructure unless genuinely necessary.
+
+Make sure the application runs correctly from a fresh installation.
+
+---
+
+# 33. GITHUB READINESS
+
+Prepare the project for a professional GitHub repository.
+
+Include:
+
+- Clear README.md.
+- .gitignore.
+- LICENSE.
+- .env.example.
+- Installation instructions.
+- Architecture overview.
+- Feature documentation.
+- API integration documentation.
+- Database documentation.
+- Security notes.
+- Testing instructions.
+- Deployment instructions.
+- Screenshots section.
+- Contribution guidelines where appropriate.
+
+Do not include:
+
+- node_modules.
+- Build artifacts unnecessarily.
+- .env files containing secrets.
+- Private credentials.
+- Personal user data.
+- Unnecessary generated files.
+
+Make the repository clean and professional.
+
+Use meaningful commit-friendly organization.
+
+---
+
+# 34. DEPLOYMENT TO VERCEL AND NETLIFY
+
+The project must be prepared for both platforms.
+
+Support:
+
+- Local development.
+- Vercel deployment.
+- Netlify deployment.
+- Production environment configuration.
+
+Choose compatible framework features.
+
+If using Next.js, ensure the selected features and server-side integrations are compatible with the deployment platforms.
+
+If using another framework, configure routing and server functionality correctly.
+
+Provide:
+
+- Build configuration.
+- Environment variable documentation.
+- Routing configuration.
+- Appropriate caching.
+- Security headers.
+- Production asset handling.
+- Deployment instructions.
+
+Do not assume the application will work in production merely because it works locally.
+
+Test the production build.
+
+Check asset paths.
+
+Check environment variable handling.
+
+Check direct navigation to application routes.
+
+Check external API integration behavior.
+
+Check database connectivity when configured.
+
+Check authentication redirects.
+
+Check security settings.
+
+Make deployment as straightforward as possible.
+
+Do not require unnecessary paid hosting services.
+
+Explain which services are free, which have usage limits, and which might incur costs.
+
+---
+
+# 35. PRIVACY, LEGAL AND PRODUCT DOCUMENTATION
+
+Prepare the following documents:
+
+- Privacy Policy.
+- Terms of Service.
+- Cookie Policy, if applicable.
+- Data handling documentation.
+- Account deletion documentation.
+- Data export documentation.
+
+These must accurately describe the functionality actually implemented.
+
+Do not claim certifications or regulatory compliance that have not been established.
+
+Treat nutrition and personal records as private.
+
+Provide users with meaningful control over their data.
+
+---
+
+# 36. FINAL PRODUCT QUALITY
+
+I want the application to feel complete.
+
+This means:
+
+Every page must have a purpose.
+
+Every button must work.
+
+Every form must validate.
+
+Every important action must provide feedback.
+
+Every data record must persist appropriately.
+
+Every calculation must be correct.
+
+Every chart must use real data.
+
+Every loading state must be considered.
+
+Every empty state must be considered.
+
+Every error state must be considered.
+
+Every destructive action must be handled carefully.
+
+Every important setting must actually affect the application.
+
+Every external integration must be properly configured or clearly marked as unavailable.
+
+No fake backend.
+
+No fake authentication.
+
+No fake API responses presented as real.
+
+No meaningless charts.
+
+No dead buttons.
+
+No broken routes.
+
+No unnecessary dependencies.
+
+No hardcoded user-specific information.
+
+No exposed secrets.
+
+No avoidable performance problems.
+
+No unnecessary complexity.
+
+No unfinished pages disguised as completed functionality.
+
+---
+
+# 37. AUTONOMOUS ENGINEERING AND EXECUTION INSTRUCTIONS
+
+I want you to act as an experienced product engineering team.
+
+Take your time.
+
+Think carefully.
+
+Make the best decisions you can.
+
+You have permission to make reasonable product, architectural, design, and technical decisions without asking me to approve every small detail.
+
+However, there are a few things you must ask me about.
+
+## Ask before:
+
+1. Using a paid API or paid third-party service.
+2. Requiring a subscription or recurring infrastructure cost.
+3. Using a private API credential.
+4. Introducing an external service that requires my account.
+5. Making a decision that could compromise security or user privacy.
+
+When an API is genuinely needed, explain exactly why and request the relevant details.
+
+Do not stop building the rest of the application because one API is unavailable.
+
+Build the integration interface, local implementation, and fallback functionality first.
+
+## Implementation requirements
+
+Do not merely give me a plan.
+
+Actually build the application.
+
+Create the files.
+
+Write the code.
+
+Install and configure appropriate dependencies.
+
+Implement the features.
+
+Run the application.
+
+Run the tests.
+
+Fix discovered problems.
+
+Verify the production build.
+
+Do not stop after generating the landing page.
+
+Do not stop after generating a dashboard.
+
+Do not replace complex features with static illustrations.
+
+Do not generate a folder full of empty files and call the architecture complete.
+
+Every feature must have meaningful implementation.
+
+If the environment has limitations, explain them honestly and complete everything possible within those limitations.
+
+If the environment supports file creation and execution, use those capabilities rather than merely describing what I should do.
+
+---
+
+# 38. FINAL ACCEPTANCE CHECKLIST
+
+Before declaring the project complete, verify the following:
+
+[ ] Original visual identity.
+
+[ ] Complete responsive application.
+
+[ ] Functional dashboard.
+
+[ ] Functional food diary.
+
+[ ] Functional food search.
+
+[ ] Food details.
+
+[ ] Nutritional calculation engine.
+
+[ ] Macronutrient analysis.
+
+[ ] Meal planner.
+
+[ ] Recipe management.
+
+[ ] Recipe nutritional calculations.
+
+[ ] Grocery lists.
+
+[ ] Hydration tracking.
+
+[ ] Optional progress tracking.
+
+[ ] Analytics.
+
+[ ] User profiles.
+
+[ ] Settings.
+
+[ ] Authentication architecture.
+
+[ ] Local persistence.
+
+[ ] Backend-ready repository architecture.
+
+[ ] Firebase integration where configured.
+
+[ ] External food database integration where configured.
+
+[ ] API credential security.
+
+[ ] Data privacy protections.
+
+[ ] Mobile responsiveness.
+
+[ ] Accessibility.
+
+[ ] Performance optimization.
+
+[ ] Error handling.
+
+[ ] Unit tests.
+
+[ ] Browser tests.
+
+[ ] Production build.
+
+[ ] GitHub-ready files.
+
+[ ] Detailed README.
+
+[ ] Vercel deployment readiness.
+
+[ ] Netlify deployment readiness.
+
+[ ] No known critical bugs.
+
+Only mark an item complete when it has actually been implemented and verified.
+
+---
+
+# FINAL MESSAGE TO YOU
+
+I want you to create an application that could genuinely compete with established nutrition and food tracking products in terms of usability, visual quality, functionality, and engineering.
+
+Do not interpret this as permission to create an unnecessarily complicated system.
+
+Build intelligently.
+
+Build cleanly.
+
+Build efficiently.
+
+Build securely.
+
+Build with a clear product vision.
+
+Make the experience delightful without making it cluttered.
+
+Make it powerful without making it confusing.
+
+Make it sophisticated without making it unnecessarily heavy.
+
+Make it work locally without requiring credentials.
+
+Make it ready for a real backend without requiring a rewrite.
+
+Make it ready for GitHub.
+
+Make it ready for Vercel and Netlify.
+
+Make every implemented feature genuine.
+
+Most importantly, do not sacrifice the quality of the actual application for the appearance of completeness.
+
+I want the best complete implementation you can realistically produce.
+
+Take as much time as necessary to inspect the requirements, plan the architecture, implement the entire application, test it repeatedly, optimize it, and correct any issues you discover.
+
+Do not stop at a proposal, mockup, or initial prototype.
+
+DELIVER THE ACTUAL APPLICATION.
+
+Begin by making your own final technical and architectural decisions, then proceed with the complete implementation. Only interrupt me when a genuinely necessary external credential, paid service, API decision, or other essential piece of information is required.
+
+Your final result must include the working source code, all necessary configuration files, detailed documentation, and clear instructions for running locally and deploying to production.
